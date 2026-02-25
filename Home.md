@@ -64,11 +64,18 @@ One area where the design fell short of my initial requirements is how much hist
 
 ![NavDeskComoPanel_Back](https://github.com/user-attachments/assets/e40b1196-638e-45c5-a037-66f663e9bf7a)
 
+* [FreeCAD project](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel.FCStd)
+* [NavDeskComboPanel-Panel.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Panel.step)
+* [NavDeskComboPanel-Panel.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Panel.stl)
+* [NavDeskComboPanel-Lid.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Lid.step)
+* [NavDeskComboPanel-Lid.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Lid.stl)
+* [NavDeskComboPanel-ButtonActuator.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuator.step)
+* [NavDeskComboPanel-ButtonActuator.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuator.stl)
+* [NavDeskComboPanel-ButtonActuatorPad.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuatorPad.step)
+* [NavDeskComboPanel-ButtonActuatorPad.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuatorPad.stl)
+
 I attempted to parameterize the dimensions of the panel (see the Globals spreadsheet in FreeCAD) but the panel went through many redesigns and I wasn't always diligent about defining everything from these parameters - so if you change dimensions, don't expect everything to necessarily work flawlessly, but hopefully this will save you some time. If you are importing the STEP files into Fusion or another CAD package then I think parametric values are lost.
 
-* Panel and enclosure
-* Enclosure lid
-* Button actuators and button pads
 
 # Schematics
 <img width="1199" height="480" alt="BatteryMonitor_bb" src="https://github.com/user-attachments/assets/93f36f0d-6665-435a-ad70-bcd28b507360" />
