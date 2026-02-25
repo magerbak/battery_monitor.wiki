@@ -43,6 +43,12 @@ To the right of the display is a reset button, which is left accessible through 
 # Performance and Testing
 I iterated through multiple panel designs as I experimented with different button solutions and methods of routing and securing wiring inside the enclosure. I ended up with two completely duplicate assembled panels so I have one for the boat and the other for my workbench at home for development and testing. 
 
+![PXL_20260223_203008868](https://github.com/user-attachments/assets/6db9046f-579f-4e1d-abe5-5402147e3ac4)
+
+![PXL_20260223_203353139](https://github.com/user-attachments/assets/f24c1395-e68b-4b28-8501-88c33141fe7b)
+
+Note: the ESP32-S3 module at the top of the second photo is for the NMEA 2000 dashboard (unrelated to the battery monitor). Also the layout of components on the proto board is slightly different than how I documented it in the Fritzing breadboard diagram.
+
 I documented the power consumption data I measured in the [README](https://github.com/magerbak/battery_monitor). I think it could probably be improved upon, but the performance is already several times better than needed for my requirements. One enhancement I am considering is adding a separate switched 12V signal from the nav station panel as a wake-up source, so I can keep the battery monitor in active mode as long as the main panel is on (ie when I'm on the boat).
 
 The ESP32 ADCs are a bit quirky and the APIs have been completely redesigned over the years which makes for confusing research. The upshot is that even with the maximum 11dB of input attenuation configured the suggested input range is 0-3100mV, but the ADC is quite non-linear above 2500mV. There is also significant accuracy variation from part to part. Fortunately, the ESP32-S3 is calibrated at the factory and the latest Espressif libraries support curve fitting the raw ADC readings using the calibration coefficients stored in flash to compensate for most of these issues. The Arduino ESP32 library wraps this whole process in a convenient single API call. 
