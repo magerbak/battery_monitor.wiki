@@ -3,6 +3,41 @@ This wiki provides some documentation on how I incorporated this battery monitor
 
 CAD files were generated using [FreeCAD](https://www.freecad.org/) and printed using a Bambu Studio P1S using the generic PLA profile. Circuit diagrams were generated using [Fritzing](https://fritzing.org/). 
 
+# Features and Requirements
+The goal was to design something that could be left permanently connected to the boat batteries (or at least for an entire boating season) that would record enough history (7 days) that I could monitor how discharged my batteries were getting and how well the solar charger (and other charge sources) were keeping up. Adding current monitoring was deemed too expensive for this solution so the design relies on voltage sensing only.
+
+* Idle power <2.5mA average when nav station panel power off.
+* Active power <50mA when nav station panel power on.
+* Monitor two separate 12V battery banks (engine and house).
+* Assume AGM battery chemistry. Support for LiFePo4 not required.
+* Accurate to <50mV or 0.4%
+* Easily electrically isolated (switched) from batteries when needed.
+* Fused to protect against any electrical faults in the device.
+* A 2+" color display to graph and label voltages with sufficient resolution.
+* Readable from 2-3' in any lighting conditions.
+* Front panel buttons for user interface.
+* Sufficient memory to store up to 7 days of history.
+* Secure wiring connections, resistant to vibration.
+* Full enclosure to protect from dust and loose wiring.
+* Practical to occasionally connect a USB-C cable from a laptop for reprogramming.
+* Practical to disconnect wiring, disassemble and reassemble major components as needed without re-soldering.
+* Compact enough to share 5x5" panel with NMEA 2000 monitor.
+
+# Design
+Adafruit sells a cost-effective ESP32-S3 module with a built-in 1.8" TFT display and three buttons on the underside which seems like a reasonable platform for this design. The display is a little smaller than I would like, but the ESP32 has excellent low power support, Adafruit provides good documentation and the module is supported in the Arduino IDE which simplifies development. The Adafruit feather form-factor supports accessory plug-in 'wings' which conveniently provides a way to interface a prototype board for the discrete components in this design. 
+
+Furthermore, the ESP32-S3 has a built in CAN controller which makes it suitable to use the same module for the NMEA 2000 dashboard mounted in the same panel. As an added bonus the ESP32-S3 supports WiFi and Bluetooth LE for possible future enhancements, although these are not used in the current design.
+
+The ESP32-S3 module can be screwed into a 3D printed panel so the display and buttons face the front with an enclosure and snap-on lid on the back. The entire panel can then be mounted vertically at the nav station where it can be connected to the unswitched battery cables that are wired to the existing analog battery meter.
+
+The nominal 12V battery voltage can be reduced to nominal 3.3V using resistor dividers to make it compatible with the ESP32-S3 inputs and a buck converter module can be used to step down the house battery to 5V that can be used to power the ESP32-S3 through a USB-C connector.
+
+A single-throw, double-pole switch allows both the device to be disconnected from both battery banks when desired and an inline fuse can be used for protection. For simplicity, I opted to shrink-wrap the buck converter and connect it inline with the USB-C cable - arguably this cable should be secured using a zip-tie to minimize vibration.
+
+To facilitate disassembly, the incoming battery wiring is secured using pluggable terminal blocks that are friction fit into 3D printed mounting 'arches'. Connections to the switch are made using spade connectors, and connections to the proto board are secured using 0.1" terminal blocks. The proto board itself inserts into dual headers on the ESP32-S3 feather board which provide enough friction to resist vibration. The USB-C power cable can be disconnected to allow a laptop to be connected for programming (although this requires a right angle cable and some dexterity once all the wiring is in place).
+
+For a slightly more finished appearance, the ESP32-S3 module is mounted to the panel using screws into threaded inserts with cutouts for the recessed display and buttons. This requires printing actuators to drive the buttons and I opted for larger diameter pads that I super-glued onto the actuators. The button actuators are narrow and they are more fragile than I would like but the cramped spacing of the buttons made it challenging to make them larger.
+
 # CAD files
 TBA:
 * Panel and enclosure
