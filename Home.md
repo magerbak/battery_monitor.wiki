@@ -64,14 +64,16 @@ One area where the design fell short of my initial requirements is how much hist
 
 ![NavDeskComoPanel_Back](https://github.com/user-attachments/assets/e40b1196-638e-45c5-a037-66f663e9bf7a)
 
-TBA:
+I attempted to parameterize the dimensions of the panel (see the Globals spreadsheet in FreeCAD) but the panel went through many redesigns and I wasn't always diligent about defining everything from these parameters - so if you change dimensions, don't expect everything to necessarily work flawlessly, but hopefully this will save you some time. If you are importing the STEP files into Fusion or another CAD package then I think parametric values are lost.
+
 * Panel and enclosure
 * Enclosure lid
 * Button actuators and button pads
 
 # Schematics
-TBA:
-* Fritzing diagram for ESP32-S3 reverse TFT feather, proto wing with voltage dividers, terminal connectors, 12V to 5V USB converter, fuses and DPST switch.
+<img width="1199" height="480" alt="BatteryMonitor_bb" src="https://github.com/user-attachments/assets/93f36f0d-6665-435a-ad70-bcd28b507360" />
+<img width="1207" height="593" alt="BatteryMonitor_schem" src="https://github.com/user-attachments/assets/799f4680-9727-4474-a053-dbd9b83b27fc" />
+
 
 # Bill of materials
 
