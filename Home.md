@@ -32,7 +32,7 @@ The ESP32-S3 module can be screwed into a 3D printed panel so the display and bu
 
 The nominal 12V battery voltage can be reduced to nominal 3.3V using resistor dividers to make it compatible with the ESP32-S3 inputs and a buck converter module can be used to step down the house battery to 5V that can be used to power the ESP32-S3 through a USB-C connector.
 
-A single-throw, double-pole switch allows both the device to be disconnected from both battery banks when desired and an inline fuse can be used for protection. For simplicity, I opted to shrink-wrap the buck converter and connect it inline with the USB-C cable - arguably this cable should be secured using a zip-tie to minimize vibration.
+A single-throw, double-pole switch allows the device to be disconnected from both battery banks when desired and an inline fuse can be used for protection. For simplicity, I opted to shrink-wrap the buck converter and connect it inline with the USB-C cable - arguably this cable should be secured using a zip-tie to minimize vibration.
 
 To facilitate disassembly, the incoming battery wiring is secured using pluggable terminal blocks that are friction fit into 3D printed mounting 'arches'. Connections to the switch are made using spade connectors, and connections to the proto board are secured using 0.1" terminal blocks. The proto board itself inserts into dual headers on the ESP32-S3 feather board which provide enough friction to resist vibration. The USB-C power cable can be disconnected to allow a laptop to be connected for programming (although this requires a right angle cable and some dexterity once all the wiring is in place).
 
@@ -57,7 +57,7 @@ The Espressif documentation also recommends the use of a 100nF decoupling capaci
 
 I played around with the user interface a bit to improve readability. The battery voltages are color coded based on percent state of charge so it's easy to tell at a glance when a battery is below 70% or 50%. I also added some options for configuring how the history page is displayed (I intend to make those options persistent in the future).
 
-One area where the design fell short of my initial requirements is how much history is recorded. The ESP32-S3 only preserves 8KB of RAM while in deep sleep mode, so the current implementation is limited by how much data can be stored in this memory. It would be possible to get to 7 days of history by increasing the number of samples recorded and decreasing the sample rate (e.g. to every 15mins) but at some point the loss of short term detail might be an annoyance. A more involved solution would be to store additional history in flash but this is non-trivial to do if you want to minimize excessive writes to flash (to avoid premature failure of the flash).
+One area where the design changed after testing is the use of flash to save long term history. This eliminates the limitations of the 8KB RTC memory. In v1.1.0 I only saved to flash every 12hrs but I noticed that occasional voltage sags (I assume from heavy loads switching on) resulted in the device rebooting and a resultant loss of RTC history. In v1.2.0 history is saved to flash every hour. The current maximum history is 4 days which I have found to be sufficient but it would be straightforward to increase this.
 
 # CAD files
 ![NavDeskComoPanel_Front](https://github.com/user-attachments/assets/358348c6-adb2-4938-9106-c9f047141e28)
