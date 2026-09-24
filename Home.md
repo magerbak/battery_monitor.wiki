@@ -1,10 +1,10 @@
 # Introduction
-This wiki provides some documentation on how I incorporated this battery monitor project into a 3D printed panel for my sailboat along with a [NMEA 2000 dashboard](https://github.com/magerbak/n2k_dashboard_esp32) using an identical ESP32-S3 board in the same panel.
+This wiki provides some documentation on how I incorporated this battery monitor project into a 3D printed panel for my sailboat along with a [NMEA 2000 dashboard](https://github.com/magerbak/n2k_dashboard_esp32) using a separate module in the same panel.
 
 CAD files were generated using [FreeCAD](https://www.freecad.org/) and printed using a Bambu Labs P1S using the generic PLA profile. Circuit diagrams were generated using [Fritzing](https://fritzing.org/). 
 
 # Features and Requirements
-The goal was to design something that could be left permanently connected to the boat batteries (or at least for an entire boating season) that would record enough history (7 days) that I could monitor how discharged my batteries were getting and how well the solar charger (and other charge sources) were keeping up. Adding current monitoring was deemed too expensive for this solution so the design relies on voltage sensing only.
+The goal was to design something that could be left permanently connected to the boat batteries (or at least for an entire boating season) that would record enough history (multiple days) that I could monitor how discharged my batteries were getting and how well the solar charger (and other charge sources) were keeping up. Adding current monitoring was deemed too involved for this solution so the design relies on voltage sensing only.
 
 * Idle power <2.5mA average when nav station panel power off.
 * Active power <50mA when nav station panel power on.
@@ -13,7 +13,7 @@ The goal was to design something that could be left permanently connected to the
 * Accurate to <50mV or 0.4%
 * Easily electrically isolated (switched) from batteries when needed.
 * Fused to protect against any electrical faults in the device.
-* A 2+" color display to graph and label voltages with sufficient resolution.
+* A color display to graph and label voltages with sufficient resolution.
 * Readable from 2-3' in any lighting conditions.
 * Front panel buttons for user interface.
 * Sufficient memory to store up to 7 days of history.
@@ -24,7 +24,7 @@ The goal was to design something that could be left permanently connected to the
 * Compact enough to share 5x5" panel with [NMEA 2000 dashboard](https://github.com/magerbak/n2k_dashboard_esp32).
 
 # Design
-Adafruit sells a cost-effective ESP32-S3 module with a built-in 1.8" TFT display and three buttons on the underside which seems like a reasonable platform for this design. The display is a little smaller than I would like, but the ESP32 has excellent low power support, Adafruit provides good documentation and the module is supported in the Arduino IDE which simplifies development. The Adafruit feather form-factor supports accessory plug-in 'wings' which conveniently provides a way to interface a prototype board for the discrete components in this design. 
+Adafruit sells a cost-effective ESP32-S3 module with a built-in 1.14" TFT display and three buttons on the underside which seems like a reasonable platform for this design. The display is a little smaller than I would like, but the ESP32 has excellent low power support, Adafruit provides good documentation and the module is supported in the Arduino IDE which simplifies development. The Adafruit feather form-factor supports accessory plug-in 'wings' which conveniently provides a way to interface a prototype board for the discrete components in this design. 
 
 Furthermore, the ESP32-S3 has a built in CAN controller which makes it suitable to use the same module for the NMEA 2000 dashboard mounted in the same panel. As an added bonus the ESP32-S3 supports WiFi and Bluetooth LE for possible future enhancements, although these are not used in the current design.
 
@@ -34,7 +34,7 @@ The nominal 12V battery voltage can be reduced to nominal 3.3V using resistor di
 
 A single-throw, double-pole switch allows the device to be disconnected from both battery banks when desired and an inline fuse can be used for protection. For simplicity, I opted to shrink-wrap the buck converter and connect it inline with the USB-C cable - arguably this cable should be secured using a zip-tie to minimize vibration.
 
-To facilitate disassembly, the incoming battery wiring is secured using pluggable terminal blocks that are friction fit into 3D printed mounting 'arches'. Connections to the switch are made using spade connectors, and connections to the proto board are secured using 0.1" terminal blocks. The proto board itself inserts into dual headers on the ESP32-S3 feather board which provide enough friction to resist vibration. The USB-C power cable can be disconnected to allow a laptop to be connected for programming (although this requires a right angle cable and some dexterity once all the wiring is in place).
+Originally, the incoming battery wiring was secured using pluggable terminal blocks that were friction fit into 3D printed mounting 'arches'. I now have these wires connected directly to the switch using spade connectors which still allows them to be disconnected by hand for disassembly. Connections to the proto board are secured using 0.1" terminal blocks. The proto board itself inserts into dual headers on the ESP32-S3 feather board which provide enough friction to resist vibration. The USB-C power cable can be disconnected to allow a laptop to be connected for programming (I ended up using a short low profile right angle adapter cable to make this easier).
 
 For a slightly more finished appearance, the ESP32-S3 module is mounted to the panel using screws into threaded inserts with cutouts for the recessed display and buttons. This requires printing actuators to drive the buttons and I opted for larger diameter pads that I super-glued onto the actuators. The button actuators are narrow and they are more fragile than I would like but the cramped spacing of the buttons made it challenging to make them larger.
 
@@ -60,22 +60,7 @@ I played around with the user interface a bit to improve readability. The batter
 One area where the design changed after testing is the use of flash to save long term history. This eliminates the limitations of the 8KB RTC memory. In v1.1.0 I only saved to flash every 12hrs but I noticed that occasional voltage sags (I assume from heavy loads switching on) resulted in the device rebooting and a resultant loss of RTC history. In v1.2.0 history is saved to flash every hour. The current maximum history is 4 days which I have found to be sufficient but it would be straightforward to increase this.
 
 # CAD files
-![NavDeskComoPanel_Front](https://github.com/user-attachments/assets/358348c6-adb2-4938-9106-c9f047141e28)
-
-![NavDeskComoPanel_Back](https://github.com/user-attachments/assets/e40b1196-638e-45c5-a037-66f663e9bf7a)
-
-* [FreeCAD project](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel.FCStd)
-* [NavDeskComboPanel-Panel.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Panel.step)
-* [NavDeskComboPanel-Panel.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Panel.stl)
-* [NavDeskComboPanel-Lid.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Lid.step)
-* [NavDeskComboPanel-Lid.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Lid.stl)
-* [NavDeskComboPanel-ButtonActuator.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuator.step)
-* [NavDeskComboPanel-ButtonActuator.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuator.stl)
-* [NavDeskComboPanel-ButtonActuatorPad.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuatorPad.step)
-* [NavDeskComboPanel-ButtonActuatorPad.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuatorPad.stl)
-
-I attempted to parameterize the dimensions of the panel (see the Globals spreadsheet in FreeCAD) but the panel went through many redesigns and I wasn't always diligent about defining everything from these parameters - so if you change dimensions, don't expect everything to necessarily work flawlessly, but hopefully this will save you some time. If you are importing the STEP files into Fusion or another CAD package then I think parametric values are lost.
-
+The FreeCAD and STEP models as well as STL files for 3D printing can be found in the [assets](https://github.com/magerbak/battery_monitor/blob/main/assets/) directory.
 
 # Schematics
 <img width="1199" height="480" alt="BatteryMonitor_bb" src="https://github.com/user-attachments/assets/93f36f0d-6665-435a-ad70-bcd28b507360" />
@@ -84,10 +69,11 @@ I attempted to parameterize the dimensions of the panel (see the Globals spreads
 
 # Bill of materials
 
+* ESP32-S3 reverse TFT feather (https://www.adafruit.com/product/5691)
 * Inline fuse holder and 0.2A fuse (https://a.co/d/azGic2q)
 * 12V to 5v buck converter (https://a.co/d/hKFT7bm)
 * Right angle USB pigtail cable (https://a.co/d/8PGnWIM)
-* ESP32-S3 reverse TFT feather (https://www.adafruit.com/product/5691)
+* Low profile right-angle USB-C adapter (https://a.co/d/065svFVC)
 * Threaded inserts (https://a.co/d/ccfjFki)
 * M2.5 screws (https://a.co/d/eZrYRCV)
 * M2 screws (https://a.co/d/0XttaWE)
